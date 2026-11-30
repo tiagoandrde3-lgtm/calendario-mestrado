@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calendário Seleções Mestrado – Nov/Dez 2026</title>
+<title>Calendário Seleções Mestrado – Nov 2026 a Mar 2027</title>
 <script>try{var s=localStorage.getItem("tema");if(s==="dark"||s==="light")document.documentElement.dataset.theme=s}catch(e){}</script>
 <style>
   :root{--bg:#fafafa;--fg:#1a1a1a;--card:#fff;--bd:#e3e3e3;--mut:#666;color-scheme:light}
@@ -24,7 +24,7 @@
   .filters button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer}
   .filters button{border-width:2px}
   #busca{width:100%;margin:8px 0 0;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 12px;font-size:1rem}
-  .filters button.c-UFG{--c:#d32f2f}.filters button.c-UFU{--c:#ef6c00}.filters button.c-UFUPontal{--c:#fbc02d}.filters button.c-UFS{--c:#2e7d32}.filters button.c-Unicamp{--c:#1e88e5}.filters button.c-UEG{--c:#4527a0}.filters button.c-UNESP{--c:#ab47bc}
+  .filters button.c-UFG{--c:#d32f2f}.filters button.c-UFU{--c:#ef6c00}.filters button.c-UFUPontal{--c:#fbc02d}.filters button.c-UFS{--c:#2e7d32}.filters button.c-Unicamp{--c:#1e88e5}.filters button.c-UEG{--c:#4527a0}.filters button.c-UNESP{--c:#ab47bc}.filters button.c-UFJ{--c:#e91e63}
   .filters button[class*="c-"]{border-color:var(--c)}
   .filters button.on{background:var(--fg);color:var(--bg)}
   .filters button.on[class*="c-"]{background:var(--c);color:#fff}
@@ -34,20 +34,17 @@
   .date{font-weight:600;font-size:.95rem;margin-bottom:6px}
   .ev{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:.92rem}
   .tag{flex:none;font-size:.72rem;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px;margin-top:2px}
-  .UFG{background:#d32f2f}.UFU{background:#ef6c00}.UFUPontal{background:#fbc02d;color:#1a1a1a}.UFS{background:#2e7d32}.Unicamp{background:#1e88e5}.UEG{background:#4527a0}.UNESP{background:#ab47bc}
+  a.tag{text-decoration:none}
+  .UFG{background:#d32f2f}.UFU{background:#ef6c00}.UFUPontal{background:#fbc02d;color:#1a1a1a}.UFS{background:#2e7d32}.Unicamp{background:#1e88e5}.UEG{background:#4527a0}.UNESP{background:#ab47bc}.UFJ{background:#e91e63}
   .fin .txt{font-weight:600}
   .ev.hl{background:rgba(255,179,0,.20);border-left:4px solid #ffb300;border-radius:6px;padding:5px 8px;font-weight:600}
   .ev.hl .txt::before{content:"★ ";color:#ffb300}
   .ev.per .txt{color:var(--mut)}
   .ev.per.hl .txt{color:var(--fg)}
-  .day.trip{border-bottom:4px solid #d32f2f}
-  .date.trip span.d{text-decoration:underline;text-decoration-color:#d32f2f;text-decoration-thickness:3px;text-underline-offset:4px}
-  .badge{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:700;color:#d32f2f;border:1px solid #d32f2f;border-radius:6px;padding:1px 6px}
-  .tripnote{font-size:.85rem;color:#d32f2f;font-weight:600;margin:0 0 6px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 </style>
 </head>
 <body>
-<div class="top"><h1>Seleções de Mestrado · Nov–Dez 2026</h1><button id="tema" type="button"></button></div>
+<div class="top"><h1>Seleções de Mestrado · Nov 2026 – Mar 2027</h1><button id="tema" type="button"></button></div>
 <details class="painel">
   <summary>Etapa atual de cada seleção<span id="painelHoje"></span></summary>
   <div id="painelBody"></div>
@@ -59,7 +56,16 @@
 
 <script>
 // [dia/mês, universidade, descrição, resultado final? (1/0)]
+// Datas de jan a mar são de 2027; as demais, de 2026 (ver anoDe).
 const EV = [
+["09/10","UFJ","Lançamento do edital e divulgação preliminar dos membros da Comissão de Seleção (até 17h, página do PPGGEO)"],
+["14/10","UFJ","Prazo para impugnação do edital (até 17h, por e-mail à Secretaria)"],
+["01/11","UFJ","Início das inscrições, somente pelo Google Formulários"],
+["07/12","UFJ","Encerramento das inscrições (até 23h59, horário de Brasília)"],
+["14/12","UFJ","Homologação preliminar das inscrições e dos pedidos de condição especial (até 23h59)"],
+["15/12","UFJ","Início do prazo de recurso contra o indeferimento de inscrições (até 16/12, 23h59)"],
+["16/12","UFJ","Prazo final de recurso contra o indeferimento de inscrições (23h59)"],
+["18/12","UFJ","Homologação final das inscrições e dos pedidos de condição especial (até 23h59)"],
 ["02/11","UEG","Início da análise interna das inscrições (até 13/12)"],
 ["03/11","UFG","Prazo final de recurso contra Comissão de Seleção e Bancas"],
 ["03/11","UFU","Resultado da Etapa I – Pré-Projeto Escrito (17h)"],
@@ -141,12 +147,28 @@ const EV = [
 ["15/12","UFU Pontal","Divulgação dos deferimentos das inscrições (até 20h, site ppgep.ich.ufu.br)"],
 ["16/12","UFU Pontal","Início do prazo de recursos dos deferimentos (até 17/12, por e-mail)"],
 ["17/12","UFU Pontal","Prazo final de recursos dos deferimentos (23h59, por e-mail)"],
-["19/12","UFU Pontal","Resultado final dos deferimentos das inscrições, pós-recurso (até 20h, site)"]
+["19/12","UFU Pontal","Resultado final dos deferimentos das inscrições, pós-recurso (até 20h, site)"],
+["29/01","UFJ","Divulgação das bancas, das datas da heteroidentificação e dos prazos recursais (até 23h59, página do PPGGEO)"],
+["01/02","UFJ","Início do prazo de recurso contra os membros da Comissão, da Banca de Recursos e das bancas (até 02/02, 23h59)"],
+["02/02","UFJ","Fim do prazo de recurso contra os membros das bancas (23h59)"],
+["05/02","UFJ","Resposta aos recursos e divulgação final dos membros das bancas (até 23h59)"],
+["11/02","UFJ","Prazo final para envio dos certificados de língua estrangeira (até 17h, Google Formulários)"],
+["11/02","UFJ","Divulgação da lista com horários e links da prova oral (até 23h59, página do PPGGEO)"],
+["26/02","UFJ","Divulgação da classificação preliminar (até 23h59, página do PPGGEO)"],
+["01/03","UFJ","Início do prazo de recurso contra a classificação (até 02/03, 18h)"],
+["02/03","UFJ","Fim do prazo de recurso contra a classificação (até 18h)"],
+["05/03","UFJ","Divulgação final dos aprovados e dos respectivos orientadores (até 23h59)",1],
+["08/03","UFJ","Matrícula em 1ª chamada (até 16h, por e-mail à Secretaria; assunto “MATRÍCULA 2027-1”)"],
+["09/03","UFJ","Último dia da matrícula em 1ª chamada (até 16h, por e-mail)"],
+["10/03","UFJ","Convocação para 2ª chamada, se houver vagas remanescentes (até 16h, página do PPGGEO)"],
+["12/03","UFJ","Prazo final da matrícula dos convocados em 2ª chamada (até 16h, por e-mail)"],
+["15/03","UFJ","Início do semestre letivo 2027/1"],
+["18/01","Unicamp","Publicação do edital de bolsas de estudo 2027 (no site do programa)"],
+["02/02","UFU Pontal","Divulgação do resultado final preliminar (até 20h, site do PPGEP)"],
+["03/02","UFU Pontal","Início do prazo de recurso do resultado preliminar (até 04/02, 23h59, por e-mail)"],
+["04/02","UFU Pontal","Fim do prazo de recurso do resultado preliminar (23h59, por e-mail)"],
+["11/02","UFU Pontal","Divulgação do resultado final (até 20h, site do PPGEP)",1]
 ];
-
-// VIAGEM: altere aqui. meses: ["11"] = novembro, ["12"] = dezembro, ["11","12"] = ambos
-const TRIP = {meses:["11"], ini:9, fim:14};
-const emViagem = (dd,mm) => TRIP.meses.includes(mm) && +dd>=TRIP.ini && +dd<=TRIP.fim;
 
 // Etapas de início/fim (destaque ★ nos eventos de um dia só): "dd/mm|Universidade"
 const HL = new Set(["11/11|UFU","19/11|UFU","12/11|UFS","19/11|UFS","23/11|Unicamp","04/12|Unicamp","30/11|UFG","08/12|UFG"]);
@@ -156,11 +178,34 @@ const PER = [
 ["2026-11-11","2026-11-19","UFU","AVALIAÇÃO ORAL (Arguição remota, 8h–19h)",1],
 ["2026-11-12","2026-11-19","UFS","AVALIAÇÃO ORAL (Defesa por videoconferência, 8h–12h e 14h–17h)",1],
 ["2026-11-23","2026-12-04","Unicamp","AVALIAÇÃO ORAL (Entrevistas remotas)",1],
-["2026-11-30","2026-12-08","UFG","AVALIAÇÃO ORAL (Exame Oral)",1]
+["2026-11-30","2026-12-08","UFG","AVALIAÇÃO ORAL (Exame Oral)",1],
+["2027-02-05","2027-02-19","UFJ","Trabalho interno das comissões (avaliação de projeto e currículo)",0],
+["2027-02-15","2027-02-19","UFJ","AVALIAÇÃO ORAL (Prova oral online, Google Meet, 8h–18h)",1],
+["2027-01-25","2027-02-02","UFU Pontal","Processo de seleção (Comissão Examinadora)",0]
 ];
+
+// Link do edital de cada seleção. Deixe "" onde ainda não houver link: a etiqueta fica sem link.
+const EDITAIS = {
+  "UFJ": "https://ppggeo.ufj.edu.br/2026/09/29/edital-ppggeo-ufj-10-2026-complementar-ao-edital-unificado-prpg-ufj-08-2026-processo-seletivo-mestrado-e-doutorado-em-geografia-2027-01/",
+  "UFG": "",
+  "UFU": "https://ppgeo.igesc.ufu.br/",
+  "UFU Pontal": "http://www.ppgep.ich.ufu.br/",
+  "UFS": "",
+  "Unicamp": "https://ige.unicamp.br/en/graduate/programmes/geography",
+  "UEG": "",
+  "UNESP": ""
+};
+const tagUni = u => EDITAIS[u]
+  ? `<a class="tag ${u.replace(/\s/g,"")}" href="${EDITAIS[u]}" target="_blank" rel="noopener" title="Abrir edital">${u}</a>`
+  : `<span class="tag ${u.replace(/\s/g,"")}">${u}</span>`;
 
 const fmt = dt => String(dt.getDate()).padStart(2,"0")+"/"+String(dt.getMonth()+1).padStart(2,"0");
 const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+
+// Jan–mar são de 2027; os demais meses, de 2026
+const anoDe = mm => (+mm <= 3 ? 2027 : 2026);
+const dataDe = d => { const [dd,mm] = d.split("/"); return new Date(anoDe(mm), +mm-1, +dd); };
+const chave = d => { const [dd,mm] = d.split("/"); return anoDe(mm)+mm+dd; };
 
 function montarTodos(){
   const all = EV.map(e => [e[0],e[1],e[2],e[3]||0,0,HL.has(e[0]+"|"+e[1])?1:0]);
@@ -169,12 +214,9 @@ function montarTodos(){
     const n = Math.round((b-a)/86400000)+1;
     for(let i=0;i<n;i++){
       const dt = new Date(a.getFullYear(),a.getMonth(),a.getDate()+i);
-      const d = fmt(dt), mm = d.split("/")[1];
-      if(!(mm==="11"||mm==="12")) continue;
-      
+      const d = fmt(dt);
       const jaExiste = EV.some(e => e[0]===d && e[1]===uni && /início|término|fim|defesa|arguição|entrevista|exame oral/i.test(e[2]));
       if((i===0 || i===n-1) && jaExiste) continue;
-      
       all.push([d,uni,`${nome} — dia ${i+1}/${n}`,0,1,hl]);
     }
   });
@@ -183,51 +225,45 @@ function montarTodos(){
 const TODOS = montarTodos();
 
 const ORAL = "Avaliação oral";
-const unis = ["Todas",ORAL,"UFG","UFU","UFU Pontal","UFS","Unicamp","UEG","UNESP"];
+const unis = ["Todas",ORAL,"UFG","UFU","UFU Pontal","UFS","Unicamp","UEG","UNESP","UFJ"];
 const ehOral = e => e[2].includes("AVALIAÇÃO ORAL");
 const dias = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-const meses = {"11":"Novembro","12":"Dezembro"};
+const meses = {"01":"Janeiro","02":"Fevereiro","03":"Março","10":"Outubro","11":"Novembro","12":"Dezembro"};
 let filtro = "Todas";
 let busca = "";
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const casa = e => {
-  const [dd,mm] = e[0].split("/");
-  const dt = new Date(2026,+mm-1,+dd);
-  const extra = dias[dt.getDay()]+" "+meses[mm]+" 2026"+(emViagem(dd,mm)?" viagem":"");
+  const mm = e[0].split("/")[1];
+  const extra = dias[dataDe(e[0]).getDay()]+" "+meses[mm]+" "+anoDe(mm);
   const t = norm(e[0]+" "+e[1]+" "+e[2]+" "+extra);
   return norm(busca).split(/\s+/).filter(Boolean).every(w => t.includes(w));
 };
 
 function render(){
   const out = document.getElementById("out");
-  const now = new Date();
-  const hoje = String(now.getDate()).padStart(2,"0")+"/"+String(now.getMonth()+1).padStart(2,"0")+"/"+now.getFullYear();
+  const now = new Date(), p2 = x => String(x).padStart(2,"0");
+  const hojeK = now.getFullYear()+p2(now.getMonth()+1)+p2(now.getDate()); // "aaaammdd"
   // Na tela inicial (filtro "Todas" e sem busca) esconde os dias que já passaram.
   // Nos filtros de cada universidade o calendário continua completo.
-  const hojeK = String(now.getMonth()+1).padStart(2,"0") + String(now.getDate()).padStart(2,"0"); // "mmdd"
   const ocultaPassados = filtro==="Todas" && !busca;
   const porDia = {};
   TODOS.filter(e => (filtro==="Todas" || (filtro===ORAL ? ehOral(e) : e[1]===filtro)) && casa(e)).forEach(e => (porDia[e[0]] ||= []).push(e));
   let html = "", mesAtual = "";
-  const chave = d => d.split("/").reverse().join("");
   Object.keys(porDia)
     .filter(d => !ocultaPassados || chave(d) >= hojeK)
-    .sort((x,y)=>chave(x).localeCompare(chave(y)))
+    .sort((x,y) => chave(x).localeCompare(chave(y)))
     .forEach(d => {
-    const [dd,mm] = d.split("/");
-    if(mm!==mesAtual){
-      mesAtual=mm; html += `<h2>${meses[mm]} de 2026</h2>`;
-      if(TRIP.meses.includes(mm)) html += `<p class="tripnote">✈ Viagem de ${String(TRIP.ini).padStart(2,"0")} a ${String(TRIP.fim).padStart(2,"0")}/${mm}: etapas desses dias serão feitas durante a viagem</p>`;
-    }
-    const dt = new Date(2026, +mm-1, +dd);
-    const isHoje = (d+"/2026")===hoje;
-    const v = emViagem(dd,mm);
-    html += `<div class="day${isHoje?" today":""}${v?" trip":""}"><div class="date${v?" trip":""}"><span class="d">${d} · ${dias[dt.getDay()]}</span>${v?'<span class="badge">✈ VIAGEM</span>':''}</div>`;
-    porDia[d].sort((x,y)=>y[5]-x[5]).forEach(e => {
-      html += `<div class="ev${e[3]?" fin":""}${e[4]?" per":""}${e[5]?" hl":""}"><span class="tag ${e[1].replace(/\s/g,"")}">${e[1]}</span><span class="txt">${e[2]}</span></div>`;
+      const mm = d.split("/")[1];
+      if(mm!==mesAtual){
+        mesAtual = mm; html += `<h2>${meses[mm]} de ${anoDe(mm)}</h2>`;
+      }
+      const isHoje = chave(d)===hojeK;
+      html += `<div class="day${isHoje?" today":""}"><div class="date"><span class="d">${d} · ${dias[dataDe(d).getDay()]}</span></div>`;
+      porDia[d].sort((x,y)=>y[5]-x[5]).forEach(e => {
+        html += `<div class="ev${e[3]?" fin":""}${e[4]?" per":""}${e[5]?" hl":""}">${tagUni(e[1])}<span class="txt">${e[2]}</span></div>`;
+      });
+      html += `</div>`;
     });
-    html += `</div>`;
-  });
   out.innerHTML = html || ("<p>Nenhum evento"+(filtro!=="Todas" ? " com o filtro “"+filtro+"”. Selecione “Todas” para buscar em todas as universidades" : "")+".</p>");
 }
 
@@ -242,28 +278,34 @@ unis.forEach(u => {
   f.appendChild(b);
 });
 document.getElementById("busca").oninput = ev => { busca = ev.target.value.trim(); render(); };
+
 // ETAPA ATUAL: [início da fase (aaaa-mm-dd), nome]; cada fase vale até o início da próxima
 const FASES = {
   "UFG":[["2000-01-01","Comissão e bancas"],["2026-11-05","Avaliação de projeto"],["2026-11-19","Resultado e recursos do projeto"],["2026-11-27","Aguardando avaliação oral"],["2026-11-30","Avaliação oral"],["2026-12-09","Resultado e recursos da avaliação oral"],["2026-12-16","Resultado do processo"],["2026-12-22","Encerrado"]],
   "UFU":[["2000-01-01","Etapa I – Pré-projeto"],["2026-11-11","Avaliação oral"],["2026-11-20","Resultado e recursos da avaliação oral"],["2026-12-01","Análise de currículo"],["2026-12-12","Aguardando resultado preliminar"],["2026-12-14","Resultado do processo"],["2026-12-19","Encerrado"]],
-  "UFU Pontal":[["2000-01-01","Aguardando abertura das inscrições"],["2026-11-24","Inscrições"],["2026-12-09","Aguardando deferimentos"],["2026-12-15","Deferimento e recursos"],["2026-12-19","Resultado final dos deferimentos"],["2026-12-20","Encerrado"]],
+  "UFU Pontal":[["2000-01-01","Aguardando abertura das inscrições"],["2026-11-24","Inscrições"],["2026-12-09","Aguardando deferimentos"],["2026-12-15","Deferimento e recursos"],["2026-12-19","Resultado final dos deferimentos"],["2026-12-20","Aguardando processo de seleção"],["2027-01-25","Processo de seleção (Comissão Examinadora)"],["2027-02-02","Resultado preliminar e recursos"],["2027-02-05","Aguardando resultado final"],["2027-02-11","Resultado final"],["2027-02-12","Encerrado"]],
   "UFS":[["2000-01-01","Etapa 1 – Avaliação de projeto"],["2026-11-12","Avaliação oral"],["2026-11-20","Resultado e recursos da avaliação oral"],["2026-11-30","Lattes e histórico (Etapa 3)"],["2026-12-08","Resultado geral e recursos"],["2026-12-11","Resultado final"],["2026-12-12","Encerrado"]],
   "Unicamp":[["2000-01-01","Avaliação de projeto e Lattes"],["2026-11-23","Avaliação oral"],["2026-12-05","Aguardando resultado preliminar"],["2026-12-08","Resultado e recursos"],["2026-12-11","Resultado final"],["2026-12-12","Encerrado"]],
   "UEG":[["2000-01-01","Inscrições"],["2026-11-02","Análise interna das inscrições"],["2026-12-15","Deferimento e recursos"],["2026-12-18","Lista definitiva (entrevistas em fev/2027)"]],
-  "UNESP":[["2000-01-01","Avaliação"],["2026-11-27","Classificação preliminar e recursos"],["2026-12-04","Resultado final"],["2026-12-05","Encerrado"]]
+  "UNESP":[["2000-01-01","Avaliação"],["2026-11-27","Classificação preliminar e recursos"],["2026-12-04","Resultado final"],["2026-12-05","Encerrado"]],
+  "UFJ":[["2000-01-01","Aguardando abertura das inscrições"],["2026-11-01","Inscrições"],["2026-12-08","Aguardando homologação"],["2026-12-14","Homologação e recursos"],["2026-12-19","Aguardando divulgação das bancas"],["2027-01-29","Bancas e heteroidentificação divulgadas"],["2027-02-03","Recursos contra as bancas"],["2027-02-06","Avaliação de projeto e currículo"],["2027-02-15","Avaliação oral"],["2027-02-20","Aguardando classificação preliminar"],["2027-02-26","Classificação e recursos"],["2027-03-05","Resultado final"],["2027-03-08","Matrícula"],["2027-03-16","Encerrado"]]
 };
+
 function renderPainel(){
   const n = new Date(), p2 = x => String(x).padStart(2,"0");
   const hoje = n.getFullYear()+"-"+p2(n.getMonth()+1)+"-"+p2(n.getDate());
   document.getElementById("painelHoje").textContent = "· hoje, "+dias[n.getDay()].toLowerCase()+" "+p2(n.getDate())+"/"+p2(n.getMonth()+1);
   let html = "";
-  ["UFG","UFU","UFU Pontal","UFS","Unicamp","UEG","UNESP"].forEach(u => {
+  ["UFG","UFU","UFU Pontal","UFS","Unicamp","UEG","UNESP","UFJ"].forEach(u => {
     let cur = FASES[u][0];
     FASES[u].forEach(f => { if(f[0] <= hoje) cur = f; });
-    const fut = EV.filter(e => e[1]===u).map(e => ({iso:"2026-"+e[0].split("/").reverse().join("-"), d:e[0], t:e[2]})).filter(x => x.iso >= hoje).sort((a,b) => a.iso.localeCompare(b.iso));
+    const fut = EV.filter(e => e[1]===u)
+      .map(e => { const [dd,mm] = e[0].split("/"); return {iso: anoDe(mm)+"-"+mm+"-"+dd, d: e[0], t: e[2]}; })
+      .filter(x => x.iso >= hoje)
+      .sort((a,b) => a.iso.localeCompare(b.iso));
     const prox = fut[0], mesmoDia = prox ? fut.filter(x => x.iso===prox.iso).length : 0;
     const info = prox ? "Próximo: "+prox.d+" — "+prox.t+(mesmoDia>1?" (+"+(mesmoDia-1)+" no mesmo dia)":"") : "Sem próximos eventos";
-    html += `<div class="ev${cur[1]==="Avaliação oral"?" hl":""}"><span class="tag ${u.replace(/\s/g,"")}">${u}</span><span class="txt"><b>${cur[1]}</b><small>${info}</small></span></div>`;
+    html += `<div class="ev${cur[1]==="Avaliação oral"?" hl":""}">${tagUni(u)}<span class="txt"><b>${cur[1]}</b><small>${info}</small></span></div>`;
   });
   document.getElementById("painelBody").innerHTML = html;
 }
@@ -283,7 +325,6 @@ if(mqEscuro.addEventListener) mqEscuro.addEventListener("change", rotuloTema);
 rotuloTema();
 
 render();
-
 </script>
 </body>
 </html>
